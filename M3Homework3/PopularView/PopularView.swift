@@ -20,19 +20,24 @@ struct PopularView: View {
                 
             Rectangle()
                 .foregroundStyle(LinearGradient(colors: [.black.opacity(0.0), .black.opacity(0.5)], startPoint: UnitPoint(x: 0.1, y: 0.5), endPoint: .trailing))
-            HStack(alignment: .bottom) {
-                VStack(alignment: .trailing, spacing: 5) {
-                    
-                    ContentTextView(text: title, typeFont: .medium, size: 24)
-                        .lineSpacing(0)
-                        .multilineTextAlignment(.trailing)
-                        .frame(width: 101)
+                .frame(maxWidth: .infinity)
+            
+                VStack(alignment: .trailing) {
+                    VStack(alignment: .trailing, spacing: 5) {
+                        ContentTextView(text: title, typeFont: .medium, size: 24)
+                        
+                            .multilineTextAlignment(.trailing)
+                            .frame(width: 101)
                         
                         
-                    VStack(alignment: .trailing, spacing: 3) {
-                        PopularButtonIcon(text: day, image: Image(.calendar))
-                        PopularButtonIcon(text: time, image: Image(.stopwatch))
+                        VStack(alignment: .trailing, spacing: 3) {
+                            PopularButtonIcon(text: day, image: Image(.calendar))
+                            PopularButtonIcon(text: time, image: Image(.stopwatch))
+                        }
                     }
+                    
+                    
+                    Spacer()
                     
                     Button {
                         
@@ -51,8 +56,7 @@ struct PopularView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 16))
                     }
                 }
-                .padding(EdgeInsets(top: 0, leading: 12, bottom: 12, trailing: 12))
-            }
+                .padding(EdgeInsets(top: 34, leading: 12, bottom: 12, trailing: 12))
         }
         .frame(width: 162, height: 232)
         .clipShape(RoundedRectangle(cornerRadius: 21))
